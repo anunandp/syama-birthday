@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Syama's birthday scrapbook">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf1"/>
+      <stop offset="1" stop-color="#f6dfe2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#paper)"/>
+  <circle cx="32" cy="34" r="21" fill="#f4cfd4"/>
+  <circle cx="32" cy="34" r="21" fill="none" stroke="#9d4d5d" stroke-opacity=".28" stroke-width="1.5"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-style="italic" fill="#7f3d4b">S</text>
+  <path d="M48 10c.5 3.4 1.1 4 4.5 4.5-3.4.5-4 1.1-4.5 4.5-.5-3.4-1.1-4-4.5-4.5 3.4-.5 4-1.1 4.5-4.5Z" fill="#c99b67"/>
+  <path d="M13 15c.3 2.2.8 2.7 3 3-2.2.3-2.7.8-3 3-.3-2.2-.8-2.7-3-3 2.2-.3 2.7-.8 3-3Z" fill="#9d4d5d" fill-opacity=".7"/>
+</svg>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A little birthday scrapbook for Syama — a few friendship memories and lots of birthday wishes.">
+  <meta name="theme-color" content="#fbf4e8">
+  <meta name="color-scheme" content="light">
+  <title>Happy Birthday, Syama! 🎂</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="images.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scrollProgress"></span>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Shared line icons -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 1.8c.7 5.1 1.6 6 6.7 6.7-5.1.7-6 1.6-6.7 6.7-.7-5.1-1.6-6-6.7-6.7 5.1-.7 6-1.6 6.7-6.7Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 2.6 2.8 6.1 6.7.7-5 4.5 1.4 6.6-5.9-3.3-5.9 3.3 1.4-6.6-5-4.5 6.7-.7L12 2.6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.4S3.7 15.2 3.7 9.4A4.4 4.4 0 0 1 12 6.8a4.4 4.4 0 0 1 8.3 2.6c0 5.8-8.3 11-8.3 11Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <ellipse cx="12" cy="6.2" rx="2.3" ry="4.2"/>
+        <ellipse cx="12" cy="17.8" rx="2.3" ry="4.2"/>
+        <ellipse cx="6.2" cy="12" rx="4.2" ry="2.3"/>
+        <ellipse cx="17.8" cy="12" rx="4.2" ry="2.3"/>
+        <ellipse cx="7.9" cy="7.9" rx="2.1" ry="3.7" transform="rotate(-45 7.9 7.9)"/>
+        <ellipse cx="16.1" cy="16.1" rx="2.1" ry="3.7" transform="rotate(-45 16.1 16.1)"/>
+        <ellipse cx="16.1" cy="7.9" rx="3.7" ry="2.1" transform="rotate(-45 16.1 7.9)"/>
+        <ellipse cx="7.9" cy="16.1" rx="3.7" ry="2.1" transform="rotate(-45 7.9 16.1)"/>
+      </g>
+      <circle cx="12" cy="12" r="2.7" fill="#fff8ec"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4.5 7.5h3l1.4-2.2h6.2l1.4 2.2h3A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="12" cy="13.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <rect x="7" y="5" width="3.4" height="14" rx="1.4" fill="currentColor"/>
+      <rect x="13.6" y="5" width="3.4" height="14" rx="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5.4c0-.8.9-1.3 1.6-.9l9.4 6.6c.6.4.6 1.4 0 1.8l-9.4 6.6c-.7.5-1.6 0-1.6-.9V5.4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 24 24">
+      <path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V6.6l10-2.1v8.55a2.5 2.5 0 1 1-2-2.45V7.1l-6 1.25v9.15Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-quote" viewBox="0 0 48 36">
+      <path d="M0 36V22.4C0 9.4 5.7 2.1 17.1 0l2.7 5.4C13 7.7 9.6 12.3 9.9 19.2H20V36H0Zm27.2 0V22.4C27.2 9.4 32.9 2.1 44.3 0L47 5.4c-6.8 2.3-10.2 6.9-9.9 13.8h10.1V36H27.2Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner container">
+      <a class="brand" href="#top">
+        <span class="brand__monogram">S</span>
+        <span class="brand__words">
+          <span class="brand__name">Syama</span>
+          <span class="brand__sub">birthday scrapbook</span>
+        </span>
+        <span class="visually-hidden">— back to top</span>
+      </a>
+
+      <nav class="site-nav" id="primaryNav" aria-label="Primary">
+        <a href="#wishes">Wishes</a>
+        <a href="#memories">Memories</a>
+        <a href="#note">A note</a>
+        <a href="#celebration">The cake</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music" title="Play background music">
+          <svg class="icon music-toggle__icon" aria-hidden="true"><use href="#i-music"></use></svg>
+          <span class="music-toggle__dot" aria-hidden="true"></span>
+        </button>
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="Pause background motion" title="Pause background motion">
+          <svg class="icon motion-toggle__pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+          <svg class="icon motion-toggle__play" aria-hidden="true"><use href="#i-play"></use></svg>
+        </button>
+        <a class="header-cake" href="#celebration" aria-label="Cake time">
+          <span class="header-cake__dot" aria-hidden="true"></span>
+          <span>Cake time</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01 · Welcome -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__ambient" aria-hidden="true">
+        <span class="blob blob--rose"></span>
+        <span class="blob blob--lilac"></span>
+        <span class="blob blob--peach"></span>
+      </div>
+
+      <div class="floaties hero__floaties" aria-hidden="true">
+        <svg class="floaty floaty--star" style="--x: 8%; --y: 20%; --size: 1.1rem; --delay: -2s; --drift: 18px;"><use href="#i-sparkle"></use></svg>
+        <svg class="floaty floaty--flower" style="--x: 91%; --y: 16%; --size: 1.5rem; --delay: -7s; --drift: 24px;"><use href="#i-flower"></use></svg>
+        <svg class="floaty floaty--heart" style="--x: 84%; --y: 70%; --size: .8rem; --delay: -4s; --drift: 14px;"><use href="#i-heart"></use></svg>
+        <svg class="floaty floaty--star" style="--x: 4%; --y: 72%; --size: .7rem; --delay: -9s; --drift: 20px;"><use href="#i-star"></use></svg>
+        <svg class="floaty floaty--flower" style="--x: 17%; --y: 88%; --size: 1.1rem; --delay: -5s; --drift: 16px;"><use href="#i-flower"></use></svg>
+        <svg class="floaty floaty--star" style="--x: 52%; --y: 8%; --size: .6rem; --delay: -1s; --drift: 12px;"><use href="#i-sparkle"></use></svg>
+        <svg class="floaty floaty--heart" style="--x: 26%; --y: 14%; --size: .55rem; --delay: -11s; --drift: 22px;"><use href="#i-heart"></use></svg>
+        <svg class="floaty floaty--star" style="--x: 96%; --y: 48%; --size: .5rem; --delay: -6s; --drift: 10px;"><use href="#i-sparkle"></use></svg>
+        <svg class="floaty floaty--flower" style="--x: 41%; --y: 94%; --size: .8rem; --delay: -3s; --drift: 19px;"><use href="#i-flower"></use></svg>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+            A little birthday scrapbook
+          </p>
+
+          <h1 class="hero__title" id="heroTitle" aria-label="Happy Birthday, Syama! 🎂">
+            <span class="hero__title-line" aria-hidden="true">Happy Birthday,</span>
+            <span class="hero__title-name" aria-hidden="true">
+              <em>Syama</em><span class="hero__bang">!</span>
+            </span>
+            <span class="hero__cake-emoji" aria-hidden="true">🎂</span>
+            <svg class="hero__underline" viewBox="0 0 340 22" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M3 15c54-8 112-10 168-7 51 2 96 6 166 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </h1>
+
+          <p class="hero__lede">A little website, a few memories, and lots of birthday wishes.</p>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--surprise" id="openSurprise" type="button">
+              <span class="btn__label">Open Your Birthday Surprise</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg class="icon"><use href="#i-sparkle"></use></svg>
+              </span>
+            </button>
+            <span class="hero__scribble" aria-hidden="true">
+              made with care, just for you
+              <svg viewBox="0 0 90 24"><path d="M2 16c16 7 34 6 45-2 9-7 22-8 41-2m-8-5 9 5-9 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+
+          <ul class="hero__meta" aria-label="What's inside">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>wishes</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg>memories</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-flower"></use></svg>cake</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" id="heroVisual">
+          <div class="hero__cluster">
+            <span class="tape tape--hero" aria-hidden="true"></span>
+            <figure class="hero__photo-card">
+              <div class="hero__photo" id="heroPhoto">
+                <span class="photo-placeholder" id="heroPlaceholder" aria-hidden="true"></span>
+                <img id="heroImage" alt="A friendship memory from Syama's birthday scrapbook." width="720" height="1063" fetchpriority="high" decoding="async">
+              </div>
+              <span class="hero__stamp" aria-hidden="true">S<svg class="icon"><use href="#i-sparkle"></use></svg></span>
+            </figure>
+            <span class="hero__tag" aria-hidden="true">for you <svg class="icon"><use href="#i-heart"></use></svg></span>
+            <svg class="hero__sprig" viewBox="0 0 150 180" aria-hidden="true">
+              <path d="M22 172c14-48 44-87 100-120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M67 111c-20-2-31-13-33-34 19 2 30 14 33 34Zm18-24c7-18 20-27 40-25-4 19-18 29-40 25Zm-41 36c-17 5-30 1-38-12 16-7 30-4 38 12Zm66-54c12-12 26-15 42-8-9 15-23 20-42 8Z" fill="rgba(233,166,174,.34)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="127" cy="50" r="7" fill="rgba(201,184,232,.55)" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="21" cy="177" r="4" fill="rgba(233,166,174,.55)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#wishes">
+        <span>scroll for wishes</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 02 · Birthday wishes -->
+    <section class="section wishes" id="wishes" aria-labelledby="wishesTitle">
+      <span class="wishes__ghost" aria-hidden="true">make a wish</span>
+      <div class="floaties wishes__floaties" aria-hidden="true">
+        <svg class="floaty floaty--star" style="--x: 93%; --y: 9%; --size: .8rem; --delay: -4s; --drift: 15px;"><use href="#i-sparkle"></use></svg>
+        <svg class="floaty floaty--flower" style="--x: 5%; --y: 55%; --size: 1.2rem; --delay: -9s; --drift: 20px;"><use href="#i-flower"></use></svg>
+      </div>
+
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span>01</span> Birthday wishes</p>
+          <div class="section-head__row">
+            <h2 class="section-title" id="wishesTitle" tabindex="-1">A little wish for <em>a big year.</em></h2>
+            <p class="section-note">A card, a candle, and a whole lot of good wishes.</p>
+          </div>
+        </header>
+
+        <div class="wish-grid">
+          <aside class="wish-aside reveal" aria-hidden="true">
+            <span class="wish-aside__number">01</span>
+            <span class="sticker sticker--round">make<br>a wish<svg class="icon"><use href="#i-sparkle"></use></svg></span>
+            <svg class="wish-aside__flower" viewBox="0 0 120 120">
+              <g fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="60" cy="60" r="17"/>
+                <path d="M60 43c-3-18 4-31 19-34 3 17-4 29-19 34Zm0 34c3 18-4 31-19 34-3-17 4-29 19-34ZM43 60c-18-3-31 4-34 19 17 3 29-4 34-19Zm34 0c18 3 31-4 34-19-17-3-29 4-34 19Z"/>
+                <path d="M48 48c-11-14-11-27-1-38 12 12 13 25 1 38Zm24 24c11 14 11 27 1 38-12-12-13-25-1-38Zm0-24c14-11 27-11 38-1-12 12-25 13-38 1ZM48 72c-14 11-27 11-38 1 12-12 25-13 38-1Z"/>
+              </g>
+              <circle cx="60" cy="60" r="5" fill="currentColor"/>
+            </svg>
+            <span class="wish-aside__scrap">warm wishes<br>&amp; happy days</span>
+          </aside>
+
+          <article class="letter reveal" aria-label="Birthday wish for Syama">
+            <span class="tape tape--letter-one" aria-hidden="true"></span>
+            <span class="tape tape--letter-two" aria-hidden="true"></span>
+            <span class="letter__corner" aria-hidden="true">✦</span>
+
+            <div class="letter__top">
+              <span class="letter__tag">A birthday note</span>
+              <svg class="icon letter__sparkle" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+            </div>
+
+            <h3 class="letter__headline">Happy Birthday, Syama! 😊❤️</h3>
+            <p class="letter__text">Hope you have a wonderful year ahead. Stay happy and blessed!</p>
+            <p class="letter__text">May your days be filled with happiness, success, beautiful memories and everything you wish for.</p>
+
+            <div class="letter__footer">
+              <span class="letter__sign">with warmest wishes,</span>
+              <span class="letter__monogram" aria-hidden="true">S</span>
+            </div>
+            <svg class="letter__doodle" viewBox="0 0 200 80" aria-hidden="true">
+              <path d="M10 58c23-22 45-30 66-23 17 6 24 20 16 29-7 8-22 3-19-8 5-17 34-30 61-23 16 4 28 13 49 29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M162 57c-1 7 1 12 4 17m-4-17c6-2 10-4 14-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Memory gallery -->
+    <section class="section memories" id="memories" aria-labelledby="memoriesTitle">
+      <div class="memories__dots" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="section-kicker"><span>02</span> The memory wall</p>
+          <h2 class="section-title" id="memoriesTitle" tabindex="-1">Small frames from <em>a big friendship.</em></h2>
+          <p class="section-note section-note--center">The photos speak for themselves. Tap any frame to take a closer look.</p>
+        </header>
+
+        <div class="gallery-status" id="galleryStatus" role="status" aria-live="polite">
+          <span class="gallery-status__dot" aria-hidden="true"></span>
+          Gathering little moments…
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <p class="gallery-hint">
+          <svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg>
+          <span>tap a memory to open it</span>
+          <span class="gallery-hint__line" aria-hidden="true"></span>
+          <span id="galleryCount">a few frames</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 · Friendship note -->
+    <section class="section note-section" id="note" aria-labelledby="noteTitle">
+      <div class="note-section__wash" aria-hidden="true"></div>
+      <div class="floaties note-section__floaties" aria-hidden="true">
+        <svg class="floaty floaty--star" style="--x: 7%; --y: 15%; --size: .7rem; --delay: -5s; --drift: 14px;"><use href="#i-star"></use></svg>
+        <svg class="floaty floaty--heart" style="--x: 94%; --y: 76%; --size: .65rem; --delay: -8s; --drift: 12px;"><use href="#i-heart"></use></svg>
+      </div>
+
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span>03</span> A small note</p>
+          <div class="section-head__row">
+            <h2 class="section-title" id="noteTitle" tabindex="-1">From a friend, <em>with warmth.</em></h2>
+            <p class="section-note">Some things are nicer said between photographs.</p>
+          </div>
+        </header>
+
+        <div class="note-grid">
+          <div class="note-card reveal">
+            <span class="note-card__stitch" aria-hidden="true"></span>
+            <svg class="icon note-card__quote" aria-hidden="true"><use href="#i-quote"></use></svg>
+            <p class="note-card__lead">Some friendships may become quiet with time, but the memories remain special.</p>
+            <p class="note-card__body">Wishing you happiness, success and countless beautiful moments in the years ahead.</p>
+            <p class="note-card__close">Keep smiling and keep shining!</p>
+            <div class="note-card__signature" aria-hidden="true">
+              <svg class="icon"><use href="#i-flower"></use></svg>
+              <span>a note from a friend</span>
+            </div>
+            <span class="tape tape--note" aria-hidden="true"></span>
+          </div>
+
+          <aside class="note-aside reveal" aria-hidden="true">
+            <div class="note-aside__frame">
+              <svg class="pressed-flower" viewBox="0 0 240 380">
+                <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M124 358c-2-88 2-155 11-238"/>
+                  <path d="M128 244c-27-3-48-19-55-46 27 1 48 17 55 46Zm-4-57c21-17 44-19 65-5-19 19-42 21-65 5Zm3-58c-18-9-28-25-27-45 19 7 29 23 27 45Zm4-48c14-18 32-26 51-18-10 20-28 27-51 18Z"/>
+                  <path d="M134 122c-7-33 6-59 33-73 9 30-3 55-33 73Zm-2 72c-24 12-47 9-62-8 20-16 43-13 62 8Zm12 50c21 20 24 45 10 67-22-18-25-42-10-67Z"/>
+                </g>
+                <g fill="rgba(201,184,232,.6)" stroke="currentColor" stroke-width="1">
+                  <circle cx="128" cy="92" r="8"/><circle cx="145" cy="82" r="7"/><circle cx="150" cy="101" r="6"/>
+                  <circle cx="111" cy="113" r="6"/><circle cx="129" cy="114" r="7"/>
+                </g>
+                <circle cx="128" cy="126" r="5" fill="rgba(233,166,174,.75)"/>
+              </svg>
+            </div>
+            <p class="note-aside__hand">a little brightness,<br>just because ✦</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Celebration -->
+    <section class="celebration" id="celebration" aria-labelledby="celebrationTitle">
+      <div class="celebration__sky" aria-hidden="true"></div>
+      <div class="floaties celebration__floaties" aria-hidden="true">
+        <svg class="floaty floaty--star" style="--x: 9%; --y: 19%; --size: .8rem; --delay: -2s; --drift: 16px;"><use href="#i-sparkle"></use></svg>
+        <svg class="floaty floaty--star" style="--x: 88%; --y: 13%; --size: .65rem; --delay: -6s; --drift: 13px;"><use href="#i-star"></use></svg>
+        <svg class="floaty floaty--heart" style="--x: 82%; --y: 83%; --size: .65rem; --delay: -4s; --drift: 12px;"><use href="#i-heart"></use></svg>
+        <svg class="floaty floaty--star" style="--x: 17%; --y: 78%; --size: .55rem; --delay: -8s; --drift: 18px;"><use href="#i-sparkle"></use></svg>
+        <svg class="floaty floaty--flower" style="--x: 93%; --y: 52%; --size: .9rem; --delay: -10s; --drift: 20px;"><use href="#i-flower"></use></svg>
+      </div>
+
+      <div class="container celebration__inner">
+        <header class="celebration__head reveal">
+          <p class="section-kicker section-kicker--light"><span>04</span> The celebration</p>
+          <h2 class="celebration__title" id="celebrationTitle" aria-label="Once again, Happy Birthday, Syama! 🎉" tabindex="-1">
+            <span aria-hidden="true">Once again,</span>
+            <span class="celebration__title-highlight" aria-hidden="true">Happy Birthday,</span>
+            <span class="celebration__title-name" aria-hidden="true"><em>Syama!</em> <span class="celebration__emoji">🎉</span></span>
+          </h2>
+          <p class="celebration__lede">Have an amazing year ahead!</p>
+        </header>
+
+        <div class="celebration__stage">
+          <div class="cake-wrap reveal" id="cakeWrap">
+            <div class="cake" id="cake" role="img" aria-label="A two-tier birthday cake with two lit candles">
+              <span class="cake__glow" aria-hidden="true"></span>
+              <svg class="cake__svg" viewBox="0 0 340 360" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cakePlate" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f7edde"/>
+                    <stop offset="1" stop-color="#c9b8a5"/>
+                  </linearGradient>
+                  <linearGradient id="cakeBottom" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#efaeb7"/>
+                    <stop offset="1" stop-color="#c97e8d"/>
+                  </linearGradient>
+                  <linearGradient id="cakeTop" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#d8cdec"/>
+                    <stop offset="1" stop-color="#ad9ccf"/>
+                  </linearGradient>
+                  <linearGradient id="cakeFrosting" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fffaf0"/>
+                    <stop offset="1" stop-color="#f4e6d2"/>
+                  </linearGradient>
+                  <radialGradient id="flameGlow">
+                    <stop offset="0" stop-color="#fff4c7" stop-opacity=".95"/>
+                    <stop offset="1" stop-color="#ffcf78" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="flameFill" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#e98a5f"/>
+                    <stop offset=".55" stop-color="#ffd27a"/>
+                    <stop offset="1" stop-color="#fff6cf"/>
+                  </linearGradient>
+                </defs>
+
+                <ellipse cx="170" cy="326" rx="128" ry="19" fill="rgba(23,14,31,.28)"/>
+                <ellipse cx="170" cy="316" rx="124" ry="18" fill="url(#cakePlate)"/>
+                <ellipse cx="170" cy="311" rx="109" ry="13" fill="#e9dccb"/>
+
+                <g class="cake__flames">
+                  <circle cx="150" cy="78" r="27" fill="url(#flameGlow)" opacity=".55"/>
+                  <circle cx="195" cy="65" r="31" fill="url(#flameGlow)" opacity=".5"/>
+                  <path class="cake__flame cake__flame--one" d="M150 49c10 8 11 15 8 22-2 6-7 10-12 10-7 0-12-5-12-12 0-8 7-12 16-20Z" fill="url(#flameFill)"/>
+                  <path class="cake__flame cake__flame--two" d="M195 36c11 9 12 17 9 25-2 7-8 11-14 11-8 0-14-6-14-14 0-9 8-13 19-22Z" fill="url(#flameFill)"/>
+                </g>
+
+                <g class="cake__smoke">
+                  <path d="M150 50c-8-9 6-14-2-24" fill="none" stroke="#e8ded7" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+                  <path d="M195 38c-9-9 8-15-1-27" fill="none" stroke="#e8ded7" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+                </g>
+
+                <rect x="145" y="80" width="10" height="62" rx="4" fill="#f7ecdb"/>
+                <rect x="145" y="88" width="10" height="5" fill="#d89aa7"/>
+                <rect x="145" y="101" width="10" height="5" fill="#d89aa7"/>
+                <rect x="145" y="114" width="10" height="5" fill="#d89aa7"/>
+                <rect x="145" y="127" width="10" height="5" fill="#d89aa7"/>
+                <rect x="190" y="70" width="10" height="72" rx="4" fill="#f7ecdb"/>
+                <rect x="190" y="78" width="10" height="5" fill="#b9a8d7"/>
+                <rect x="190" y="91" width="10" height="5" fill="#b9a8d7"/>
+                <rect x="190" y="104" width="10" height="5" fill="#b9a8d7"/>
+                <rect x="190" y="117" width="10" height="5" fill="#b9a8d7"/>
+                <rect x="190" y="130" width="10" height="5" fill="#b9a8d7"/>
+
+                <rect x="91" y="142" width="158" height="88" rx="15" fill="url(#cakeTop)"/>
+                <path d="M91 164c13 0 13 10 26 10s13-10 26-10 13 10 26 10 13-10 26-10 13 10 26 10 13-10 26-10v-24a15 15 0 0 0-15-15H106a15 15 0 0 0-15 15v14Z" fill="url(#cakeFrosting)"/>
+                <g fill="#f7ecdb" opacity=".9">
+                  <circle cx="119" cy="188" r="3"/><circle cx="147" cy="204" r="2.6"/>
+                  <circle cx="181" cy="190" r="3"/><circle cx="207" cy="208" r="2.7"/>
+                  <circle cx="225" cy="181" r="2.4"/><circle cx="133" cy="216" r="2.4"/>
+                  <circle cx="196" cy="219" r="2.2"/>
+                </g>
+                <g fill="#e6a1ad">
+                  <rect x="153" y="188" width="7" height="2.5" rx="1.2" transform="rotate(24 153 188)"/>
+                  <rect x="171" y="208" width="7" height="2.5" rx="1.2" transform="rotate(-18 171 208)"/>
+                  <rect x="213" y="196" width="7" height="2.5" rx="1.2" transform="rotate(32 213 196)"/>
+                  <rect x="107" y="200" width="7" height="2.5" rx="1.2" transform="rotate(-28 107 200)"/>
+                </g>
+
+                <rect x="48" y="226" width="244" height="80" rx="17" fill="url(#cakeBottom)"/>
+                <path d="M48 252c17 0 17 12 34 12s17-12 34-12 17 12 34 12 17-12 34-12 17 12 34 12 17-12 34-12 17 12 34 12 17-12 34-12v-28a17 17 0 0 0-17-17H65a17 17 0 0 0-17 17v26Z" fill="url(#cakeFrosting)"/>
+                <g fill="#f7ecdb" opacity=".9">
+                  <circle cx="79" cy="279" r="3.2"/><circle cx="115" cy="290" r="2.4"/>
+                  <circle cx="146" cy="274" r="3"/><circle cx="178" cy="291" r="2.8"/>
+                  <circle cx="216" cy="276" r="3.1"/><circle cx="251" cy="291" r="2.5"/>
+                  <circle cx="267" cy="270" r="2.2"/>
+                </g>
+                <g fill="#ad9ccf">
+                  <rect x="93" y="287" width="7" height="2.5" rx="1.2" transform="rotate(18 93 287)"/>
+                  <rect x="160" y="283" width="7" height="2.5" rx="1.2" transform="rotate(-22 160 283)"/>
+                  <rect x="232" y="287" width="7" height="2.5" rx="1.2" transform="rotate(32 232 287)"/>
+                </g>
+                <path d="M62 234v58m216-58v58" stroke="#fff7ea" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+
+                <g fill="#fffaf0">
+                  <circle cx="60" cy="154" r="4" opacity=".5"/>
+                  <circle cx="279" cy="156" r="5" opacity=".4"/>
+                  <circle cx="270" cy="238" r="3" opacity=".5"/>
+                </g>
+              </svg>
+            </div>
+            <p class="cake-hint" id="cakeHint">make a wish, then blow ✨</p>
+          </div>
+
+          <div class="celebration__copy reveal">
+            <div class="celebration__ribbon" aria-hidden="true">
+              <svg class="icon"><use href="#i-sparkle"></use></svg>
+              one more birthday wish
+            </div>
+            <p>For the birthday girl, from a friend who is very glad to know her.</p>
+            <div class="celebration__actions">
+              <button class="btn btn--wish" id="blowCandles" type="button" aria-pressed="false">
+                <span id="candleButtonLabel">Blow out the candles</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+              </button>
+              <span class="celebration__tiny">go on — make it a good one</span>
+            </div>
+            <p class="visually-hidden" id="wishStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>Made with care, for Syama. <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg></p>
+          <nav class="site-footer__nav" aria-label="Footer">
+            <a href="#top">Back to the top</a>
+            <a href="#wishes">Read the wishes again</a>
+            <a href="#memories">See the memories</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible photo lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+    <h2 class="visually-hidden" id="lightboxTitle">Photo viewer</h2>
+    <div class="lightbox__topbar">
+      <p class="lightbox__counter" id="lightboxCounter" aria-live="polite">01 / 03</p>
+      <span class="lightbox__label">a memory, up close</span>
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close photo viewer">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="lightbox__stage" id="lightboxStage">
+      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Previous photo">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <div class="lightbox__loader" id="lightboxLoader" aria-hidden="true"></div>
+        <img id="lightboxImage" alt="" width="720" height="1063" decoding="async">
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Next photo">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+      </button>
+    </div>
+
+    <div class="lightbox__footer">
+      <p class="lightbox__note" id="lightboxNote">Use the arrow keys to browse.</p>
+      <p class="lightbox__hint"><kbd>←</kbd><kbd>→</kbd> browse <span aria-hidden="true">·</span> <kbd>Esc</kbd> close</p>
+    </div>
+  </dialog>
+
+  <audio id="bgMusic" src="Another_Smile_for_Syama.mp3" loop preload="auto" playsinline></audio>
+
+  <!-- Welcome gate shown when browser blocks autoplay with sound -->
+  <dialog class="welcome-gate" id="welcomeGate" closedby="none" aria-labelledby="welcomeGateTitle">
+    <div class="welcome-gate__card">
+      <span class="tape welcome-gate__tape" aria-hidden="true"></span>
+      <p class="welcome-gate__eyebrow">
+        <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+        A birthday surprise for Syama
+      </p>
+      <h1 class="welcome-gate__title" id="welcomeGateTitle">Happy Birthday, Syama! 🎂</h1>
+      <p class="welcome-gate__subtitle">A little website, a few memories, and lots of birthday wishes.</p>
+      <button class="btn btn--primary welcome-gate__btn" id="welcomeGateBtn" type="button" autofocus>
+        <span class="btn__label">Open Your Birthday Surprise 🎁</span>
+      </button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript-banner">This little scrapbook uses JavaScript to load the photo gallery. The wishes and the note are still here for you.</p>
+  </noscript>
+</body>
+</html>
